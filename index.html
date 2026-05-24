@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة الأسئلة</title>
+<style>
+    body{
+        margin:0;
+        font-family: Tahoma, sans-serif;
+        background: linear-gradient(135deg,#0f172a,#1e293b);
+        color:white;
+        text-align:center;
+    }
+
+    .welcome{
+        margin-top:50px;
+        font-size:35px;
+        font-weight:bold;
+        color:#38bdf8;
+        animation: fadeIn 2s ease;
+    }
+
+    .subtitle{
+        font-size:22px;
+        color:#facc15;
+        margin-top:10px;
+    }
+
+    .quiz-box{
+        max-width:700px;
+        margin:50px auto;
+        background: rgba(255,255,255,0.08);
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 0 20px rgba(0,0,0,0.3);
+    }
+
+    h2{
+        margin-bottom:30px;
+    }
+
+    .option{
+        display:block;
+        width:100%;
+        padding:15px;
+        margin:10px 0;
+        border:none;
+        border-radius:10px;
+        background:#334155;
+        color:white;
+        cursor:pointer;
+        font-size:18px;
+        transition:0.3s;
+    }
+
+    .option:hover{
+        background:#475569;
+    }
+
+    .correct-msg{
+        color:#22c55e;
+        font-size:22px;
+        margin-top:20px;
+        animation: fadeIn 1s;
+    }
+
+    .wrong-msg{
+        color:red;
+        font-size:22px;
+        margin-top:20px;
+        animation: fadeIn 1s;
+    }
+
+    footer{
+        margin-top:50px;
+        padding:20px;
+        color:#94a3b8;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0;}
+        to{opacity:1;}
+    }
+</style>
+</head>
+<body>
+
+<div class="welcome">مرحبا</div>
+<div class="subtitle">وديع الله يسهل</div>
+
+<div class="quiz-box">
+    <h2 id="question">تحميل السؤال...</h2>
+    <div id="answers"></div>
+    <div id="message"></div>
+</div>
+
+<footer>
+    تطوير BOMBA ANTIBAN
+</footer>
+
+<script>
+const questions = [
+{
+q:"ما هي عاصمة تونس؟",
+a:["صفاقس","تونس","سوسة"],
+correct:1
+},
+{
+q:"2 + 2 = ؟",
+a:["4","5","6"],
+correct:0
+},
+{
+q:"لون السماء؟",
+a:["أزرق","أحمر","أخضر"],
+correct:0
+},
+{
+q:"كم يوم في الأسبوع؟",
+a:["7","5","8"],
+correct:0
+},
+{
+q:"ما هو أكبر كوكب؟",
+a:["الأرض","المشتري","المريخ"],
+correct:1
+},
+{
+q:"كم شهر في السنة؟",
+a:["12","10","8"],
+correct:0
+},
+{
+q:"لون العشب؟",
+a:["أخضر","أزرق","أبيض"],
+correct:0
+},
+{
+q:"عاصمة فرنسا؟",
+a:["باريس","روما","مدريد"],
+correct:0
+},
+{
+q:"5×5 = ؟",
+a:["20","25","30"],
+correct:1
+},
+{
+q:"كم ساعة في اليوم؟",
+a:["24","12","48"],
+correct:0
+},
+{
+q:"ما هو البحر في تونس؟",
+a:["المتوسط","الأحمر","الميت"],
+correct:0
+},
+{
+q:"لون الشمس؟",
+a:["أصفر","أسود","أزرق"],
+correct:0
+},
+{
+q:"كم دقيقة في الساعة؟",
+a:["60","30","90"],
+correct:0
+},
+{
+q:"أسرع حيوان؟",
+a:["الفهد","الأسد","الفيل"],
+correct:0
+},
+{
+q:"ما هو الغاز الذي نتنفسه؟",
+a:["أكسجين","هيدروجين","هيليوم"],
+correct:0
+},
+{
+q:"كم قارة في العالم؟",
+a:["7","5","10"],
+correct:0
+},
+{
+q:"أكبر محيط؟",
+a:["الأطلسي","الهادئ","الهندي"],
+correct:1
+},
+{
+q:"لون الدم؟",
+a:["أحمر","أخضر","أبيض"],
+correct:0
+},
+{
+q:"كم ثانية في الدقيقة؟",
+a:["60","30","90"],
+correct:0
+},
+{
+q:"هل ربحت؟",
+a:["نعم","لا","يمكن"],
+correct:0
+}
+];
+
+let current=0;
+
+function loadQuestion(){
+    if(current >= questions.length){
+        document.getElementById("question").innerHTML="🎉 مبروك! كملت اللعبة.";
+        document.getElementById("answers").innerHTML="";
+        document.getElementById("message").innerHTML="";
+        return;
+    }
+
+    let q=questions[current];
+    document.getElementById("question").innerText=q.q;
+
+    let answersHTML="";
+    q.a.forEach((answer,index)=>{
+        answersHTML+=`
+        <button class="option" onclick="checkAnswer(${index})">
+            ${answer}
+        </button>`;
+    });
+
+    document.getElementById("answers").innerHTML=answersHTML;
+}
+
+function checkAnswer(choice){
+    const msg=document.getElementById("message");
+
+    if(choice===questions[current].correct){
+        msg.className="correct-msg";
+        msg.innerText="الله يسهل عليك، تفضّل للسؤال الموالي";
+
+        setTimeout(()=>{
+            msg.innerText="";
+            current++;
+            loadQuestion();
+        },1500);
+
+    }else{
+        msg.className="wrong-msg";
+        msg.innerText="غلط، ركّز مليح وحاول مرة أخرى";
+
+        setTimeout(()=>{
+            msg.innerText="";
+        },2000);
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
